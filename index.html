@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paxway IT Solutions</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary:   #1a2b6b;
+      --accent:    #4a90d9;
+      --light:     #e8f1fb;
+      --white:     #ffffff;
+      --dark:      #111827;
+      --gray:      #6b7280;
+      --light-gray:#f3f6fb;
+      --shadow:    0 4px 24px rgba(26,43,107,.12);
+      --radius:    12px;
+      --transition:0.3s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 6%;
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled {
+      background: var(--primary);
+      box-shadow: 0 2px 16px rgba(26,43,107,.3);
+    }
+    .logo {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: 1.4rem; font-weight: 800; color: var(--white);
+    }
+    .logo-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 900; color: #fff;
+      
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--white); font-weight: 500; font-size: .95rem;
+      padding: .3rem 0; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+      background: var(--accent); transition: width var(--transition);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--accent); color: var(--white) !important;
+      padding: .5rem 1.3rem !important; border-radius: 50px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { background: #2563eb; transform: translateY(-2px); }
+    .nav-cta::after { display: none !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px; background: #fff;
+      border-radius: 2px; transition: var(--transition);
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary) 0%, #162357 50%, #0d1a4a 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 6% 4rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(74,144,217,.18) 0%, transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(37,99,235,.15) 0%, transparent 50%);
+    }
+    .hero-content { position: relative; max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(74,144,217,.2); border: 1px solid rgba(74,144,217,.4);
+      color: #93c5fd; padding: .4rem 1.2rem; border-radius: 50px;
+      font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900; color: var(--white); line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 span { color: var(--accent); }
+    .hero-content p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem); color: #93c5fd;
+      max-width: 600px; margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: .85rem 2.2rem; border-radius: 50px; font-weight: 700;
+      font-size: 1rem; transition: all var(--transition); border: 2px solid transparent;
+    }
+    .btn-primary:hover {
+      background: #2563eb; transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(74,144,217,.4);
+    }
+    .btn-outline {
+      background: transparent; color: #fff;
+      padding: .85rem 2.2rem; border-radius: 50px; font-weight: 700;
+      font-size: 1rem; border: 2px solid rgba(255,255,255,.4);
+      transition: all var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: #fff; background: rgba(255,255,255,.08);
+      transform: translateY(-3px);
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      margin-top: 4rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: var(--white); }
+    .stat-label { font-size: .85rem; color: #93c5fd; margin-top: .2rem; }
+
+    /* ── Section Utilities ── */
+    section { padding: 5rem 6%; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag {
+      display: inline-block; color: var(--accent); font-weight: 700;
+      font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: .7rem;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+      color: var(--primary); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-header p { color: var(--gray); max-width: 580px; margin: 0 auto; font-size: 1.05rem; }
+    .divider {
+      width: 60px; height: 4px; background: linear-gradient(90deg, var(--accent), #2563eb);
+      border-radius: 2px; margin: 1rem auto 0;
+    }
+
+    /* ── Services ── */
+    #services { background: var(--light-gray); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.8rem;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 2rem; box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid rgba(26,43,107,.06);
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #2563eb);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(26,43,107,.18); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--light), #d0e4f7);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.2rem;
+    }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: .6rem; }
+    .service-card p { color: var(--gray); font-size: .95rem; line-height: 1.7; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: .3rem;
+      color: var(--accent); font-weight: 600; font-size: .9rem;
+      margin-top: 1rem; transition: gap var(--transition);
+    }
+    .service-link:hover { gap: .6rem; }
+
+    /* ── About ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-visual {
+      position: relative; height: 420px; border-radius: 20px; overflow: hidden;
+    }
+    .about-visual-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 20px;
+    }
+    .about-visual-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem; padding: 2rem;
+    }
+    .about-big-icon { font-size: 5rem; }
+    .about-visual-text { color: #fff; text-align: center; font-size: 1.1rem; font-weight: 600; opacity: .9; }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      background: #fff; border-radius: 12px; padding: .8rem 1.2rem;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .about-badge-num { font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+    .about-badge-label { font-size: .75rem; color: var(--gray); }
+    .about-text h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
+    .about-text p { color: var(--gray); margin-bottom: 1rem; line-height: 1.8; }
+    .values-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.5rem; }
+    .value-item {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--light-gray); border-radius: 10px; padding: .8rem 1rem;
+    }
+    .value-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; color: #fff;
+    }
+    .value-item span { font-weight: 600; color: var(--primary); font-size: .95rem; }
+
+    /* ── Why Choose Us ── */
+    #why { background: var(--light-gray); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;
+    }
+    .why-card {
+      background: var(--white); border-radius: var(--radius); padding: 2rem;
+      text-align: center; box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .why-card:hover { transform: translateY(-5px); }
+    .why-icon-wrap {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem; font-size: 1.8rem;
+    }
+    .why-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: .6rem; }
+    .why-card p { color: var(--gray); font-size: .9rem; line-height: 1.7; }
+
+    /* ── Team ── */
+    #team { background: var(--white); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;
+    }
+    .team-card {
+      background: var(--light-gray); border-radius: var(--radius); padding: 2rem;
+      text-align: center; box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(26,43,107,.15); }
+    .avatar {
+      width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: #fff;
+      border: 4px solid #fff; box-shadow: 0 4px 14px rgba(26,43,107,.2);
+    }
+    .team-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: .2rem; }
+    .team-role { color: var(--accent); font-size: .88rem; font-weight: 600; margin-bottom: .6rem; }
+    .team-card p { color: var(--gray); font-size: .85rem; line-height: 1.6; }
+    .social-links { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; }
+    .social-link {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--white); display: flex; align-items: center;
+      justify-content: center; font-size: .9rem;
+      transition: background var(--transition), transform var(--transition);
+      box-shadow: 0 2px 8px rgba(26,43,107,.1);
+    }
+    .social-link:hover { background: var(--accent); transform: translateY(-2px); }
+
+    /* ── Contact ── */
+    #contact { background: var(--light-gray); }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start;
+    }
+    .contact-info h2 { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
+    .contact-info p { color: var(--gray); line-height: 1.8; margin-bottom: 1.5rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .ci-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff;
+    }
+    .ci-text strong { display: block; color: var(--primary); font-weight: 700; font-size: .9rem; }
+    .ci-text span { color: var(--gray); font-size: .88rem; }
+    .contact-form {
+      background: var(--white); border-radius: var(--radius);
+      padding: 2.5rem; box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.2rem; }
+    .form-group label { font-weight: 600; color: var(--primary); font-size: .9rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: .75rem 1rem; border-radius: 8px;
+      border: 1.5px solid #dde5ef; font-size: .95rem; color: var(--dark);
+      background: var(--white); font-family: inherit;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px rgba(74,144,217,.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .submit-btn {
+      width: 100%; padding: 1rem; border-radius: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; font-size: 1rem; font-weight: 700; border: none;
+      cursor: pointer; transition: opacity var(--transition), transform var(--transition);
+      letter-spacing: .5px;
+    }
+    .submit-btn:hover { opacity: .9; transform: translateY(-2px); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--primary); color: #b8c7e0;
+      padding: 4rem 6% 1.5rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem;
+      padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand .logo { margin-bottom: 1rem; }
+    .footer-brand p { font-size: .9rem; line-height: 1.7; max-width: 280px; }
+    .footer-social { display: flex; gap: .7rem; margin-top: 1.5rem; }
+    .f-social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.1); display: flex; align-items: center;
+      justify-content: center; font-size: .95rem; color: #fff;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .f-social-link:hover { background: var(--accent); transform: translateY(-2px); }
+    .footer-col h4 { color: var(--white); font-weight: 700; font-size: .95rem; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-col ul li a {
+      color: #b8c7e0; font-size: .88rem;
+      transition: color var(--transition), padding-left var(--transition);
+      display: inline-block;
+    }
+    .footer-col ul li a:hover { color: var(--accent); padding-left: 4px; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      padding-top: 1.5rem; font-size: .85rem; color: #7a90b0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      .about-visual { height: 260px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: .9rem 5%; }
+      .nav-links { display: none; flex-direction: column; gap: 1rem; position: fixed;
+        top: 0; right: -100%; width: 72%; height: 100vh; background: var(--primary);
+        padding: 6rem 2rem 2rem; transition: right var(--transition); z-index: 998; }
+      .nav-links.open { right: 0; display: flex; }
+      .hamburger { display: flex; z-index: 999; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="logo">
+    <div class="logo-icon">P</div>
+    Paxway IT solutions
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+     <li><a href="#">careers</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-content" background="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60">
+    <div class="hero-badge">&#x2605; Trusted IT Partner Since 2010</div>
+    <h1>Empowering Businesses Through <span>Technology</span></h1>
+    <p>Paxway IT Solutions delivers cutting-edge IT services that drive growth, enhance security, and transform your digital infrastructure.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get a Free Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Clients Served</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">99.9%</div><div class="stat-label">Uptime Guarantee</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support Available</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-tag">What We Do</div>
+    <h2>Comprehensive IT Services</h2>
+    <p>From infrastructure to cybersecurity, we provide end-to-end technology solutions tailored to your business needs.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">&#x2601;</div>
+      <h3>Cloud Solutions</h3>
+      <p>Scalable cloud infrastructure, migration services, and managed cloud environments on AWS, Azure, and Google Cloud.</p>
+      <a href="#contact" class="service-link">Learn More &#8594;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F512;</div>
+      <h3>Cybersecurity</h3>
+      <p>Comprehensive security audits, threat detection, endpoint protection, and compliance management to keep your business safe.</p>
+      <a href="#contact" class="service-link">Learn More &#8594;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F4BB;</div>
+      <h3>Software Development</h3>
+      <p>Custom web and mobile applications built with modern frameworks, designed to solve your unique business challenges.</p>
+      <a href="#contact" class="service-link">Learn More &#8594;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F4CA;</div>
+      <h3>IT Consulting</h3>
+      <p>Strategic technology consulting, IT roadmaps, and digital transformation advice to align IT with your business goals.</p>
+      <a href="#contact" class="service-link">Learn More &#8594;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F310;</div>
+      <h3>Network Infrastructure</h3>
+      <p>Design, implementation, and management of reliable, high-performance network infrastructure for businesses of all sizes.</p>
+      <a href="#contact" class="service-link">Learn More &#8594;</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F9E0;</div>
+      <h3>Data Analytics</h3>
+      <p>Business intelligence, data warehousing, and analytics platforms that transform raw data into actionable insights.</p>
+      <a href="#contact" class="service-link">Learn More &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-visual-bg"></div>
+      <div class="about-visual-inner">
+        <div class="about-big-icon">&#x1F3E2;</div>
+        <div class="about-visual-text">Building Digital Futures<br>Since 2010</div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">500+</div>
+        <div class="about-badge-label">Happy Clients</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">About Us</div>
+      <h2>Your Trusted Technology Partner</h2>
+      <p>Paxway IT Solutions has been at the forefront of technology innovation for over 15 years. We partner with businesses across industries to design, build, and manage technology solutions that drive measurable results.</p>
+      <p>Our team of certified professionals brings deep expertise across cloud, security, software development, and infrastructure — ensuring your technology investments deliver lasting value.</p>
+      <div class="values-list">
+        <div class="value-item">
+          <div class="value-icon">&#x2713;</div>
+          <span>Customer-First Approach — Your success is our mission</span>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">&#x1F6E1;</div>
+          <span>Integrity &amp; Transparency — Honest, clear communication always</span>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">&#x1F680;</div>
+          <span>Continuous Innovation — Staying ahead of the technology curve</span>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">&#x1F91D;</div>
+          <span>Long-Term Partnerships — Building relationships, not just projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ══ -->
+<section id="why">
+  <div class="section-header">
+    <div class="section-tag">Why Paxway</div>
+    <h2>Why Businesses Choose Us</h2>
+    <p>We combine technical expertise with business acumen to deliver IT solutions that truly make a difference.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon-wrap">&#x1F3C6;</div>
+      <h3>Expert Team</h3>
+      <p>Our certified professionals hold industry-leading credentials across all major technology platforms and disciplines.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">&#x1F551;</div>
+      <h3>24/7 Support</h3>
+      <p>Round-the-clock monitoring and dedicated support ensures your systems run at peak performance, always.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">&#x1F4C8;</div>
+      <h3>Proven Results</h3>
+      <p>With 500+ successful engagements, our track record of delivering measurable ROI speaks for itself.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon-wrap">&#x1F4B0;</div>
+      <h3>Cost Effective</h3>
+      <p>Flexible pricing models and transparent billing help you maximize value without unexpected costs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TEAM ══ -->
+<section id="team">
+  <div class="section-header">
+    <div class="section-tag">Our Team</div>
+    <h2>Meet the Experts</h2>
+    <p>A passionate team of technology professionals dedicated to delivering excellence.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">KT</div>
+      <h3>Kiran tg</h3>
+      <div class="team-role">CEO &amp; Founder</div>
+      <p>15+ years shaping technology strategy for global enterprises and fast-growth startups.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">&#x1D54F;</a>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="avatar">BN</div>
+      <h3>Baji Nagur</h3>
+      <div class="team-role">CTO</div>
+      <p>Cloud architecture expert and cybersecurity specialist with a passion for scalable systems.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">&#x1D54F;</a>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="avatar">PH</div>
+      <h3>Princy</h3>
+      <div class="team-role">Head of Engineering</div>
+      <p>Full-stack developer and team lead who has delivered 100+ enterprise software projects.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">&#x1D54F;</a>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="avatar">PK</div>
+      <h3>Praveen</h3>
+      <div class="team-role">Head of Client Success</div>
+      <p>Dedicated to ensuring every client achieves their goals with ongoing support and guidance.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">&#x1D54F;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Get In Touch</div>
+    <h2>Let's Start a Conversation</h2>
+    <p>Ready to transform your IT? Reach out and our team will respond within one business day.</p>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h2>We'd Love to Hear From You</h2>
+      <p>Whether you have a question about our services, need a custom solution, or want to discuss your technology roadmap — we're here to help.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon">&#x1F4CD;</div>
+          <div class="ci-text">
+            <strong>Our Office</strong>
+            <span>Hi-tech enclave, Hyderabad, India</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">&#x1F4DE;</div>
+          <div class="ci-text">
+            <strong>Phone</strong>
+            <span>+91 (800) 729-9248</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">&#x2709;</div>
+          <div class="ci-text">
+            <strong>Email</strong>
+            <span>hello@paxwayit.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">&#x23F0;</div>
+          <div class="ci-text">
+            <strong>Business Hours</strong>
+            <span>Mon – Fri: 10:00 AM – 7:00 PM PST</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Nagur" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Baji" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="support@paxwayit.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 (800) 729-9248" />
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Cloud Solutions</option>
+            <option>Cybersecurity</option>
+            <option>Software Development</option>
+            <option>IT Consulting</option>
+            <option>Network Infrastructure</option>
+            <option>Data Analytics</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your project or requirements..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message &#8594;</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">P</div>
+        Paxway IT Solutions
+      </div>
+      <p>Empowering businesses through innovative technology solutions. Your trusted partner for all IT needs.</p>
+      <div class="footer-social">
+        <a href="#" class="f-social-link">in</a>
+        <a href="#" class="f-social-link">&#x1D54F;</a>
+        <a href="#" class="f-social-link">f</a>
+        <a href="#" class="f-social-link">&#x25B6;</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Cloud Solutions</a></li>
+        <li><a href="#services">Cybersecurity</a></li>
+        <li><a href="#services">Software Dev</a></li>
+        <li><a href="#services">IT Consulting</a></li>
+        <li><a href="#services">Data Analytics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Hi-Tech enclave,Hydarabad</a></li>
+        <li><a href="#">+91 (800) 729-9248</a></li>
+        <li><a href="#">support@paxwayit.com</a></li>
+        <li><a href="#">Mon-Fri 10AM – 7PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 Paxway IT Solutions. All rights reserved.</span>
+    <span>Privacy Policy &nbsp;|&nbsp; Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = 'Message Sent! ✓';
+    btn.style.background = 'linear-gradient(135deg, #16a34a, #22c55e)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-card, .team-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
